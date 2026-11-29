@@ -2,72 +2,145 @@
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
-spark = (
-    SparkSession.builder
-    .appName("NYC Transit Spark Transformation")
-    .master("local[2]")
-    .getOrCreate()
-)
+RAW_PATH = "data/raw/subway_ridership.json"
+OUTPUT_PATH = "data/processed/spark_ridership"
 
-spark.sparkContext.setLogLevel("ERROR")
 
-# Read raw JSON data
-df = spark.read.json(
-    "data/raw/subway_ridership.json",
-    multiLine=True
-)
+def create_spark_session():
+    spark = (
+        SparkSession.builder
+        .appName("NYC Transit Spark ETL")
+        .master("local[2]")
+        .getOrCreate()
+    )
 
-# Inspect dataset
-print("\nDataset information:")
-print("Total records:", df.count())
-print("Total columns:", len(df.columns))
+    spark.sparkContext.setLogLevel("ERROR")
 
-df.printSchema()
-df.show(5)
+    return spark
 
-# Select relevant columns
-df = df.select(
-    "transit_timestamp",
-    "transit_mode",
-    "station_complex_id",
-    "station_complex",
-    "borough",
-    "payment_method",
-    "fare_class_category",
-    "ridership",
-    "transfers",
-    "latitude",
-    "longitude"
-)
 
-# Convert ridership and transfers to numeric values
-df = df.withColumn(
-    "ridership",
-    F.col("ridership").cast("double")
-)
+def read_data(spark):
+    return spark.read.json(
+        RAW_PATH,
+        multiLine=True
+    )
 
-df = df.withColumn(
-    "transfers",
-    F.col("transfers").cast("double")
-)
 
-# Display Manhattan records
-print("\nManhattan ridership:")
-df.filter(
-    F.col("borough") == "Manhattan"
-).orderBy(
-    F.col("ridership").desc()
-).show(10)
+def transform_data(df):
+    columns_to_keep = [
+        "transit_timestamp",
+        "transit_mode",
+        "station_complex_id",
+        "station_complex",
+        "borough",
+        "payment_method",
+        "fare_class_category",
+        "ridership",
+        "transfers",
+        "latitude",
+        "longitude"
+    ]
 
-# Aggregate ridership by borough
-print("\nTotal ridership by borough:")
+    df = df.select(*columns_to_keep)
 
-borough_summary = df.groupBy("borough").agg(
-    F.sum("ridership").alias("total_ridership")
-).orderBy(
-    F.col("total_ridership").desc()
-)
+    # Convert column data types
+    df = (
+        df.withColumn(
+            "transit_timestamp",
+            F.try_to_timestamp("transit_timestamp")
+        )
+        .withColumn(
+            "ridership",
+            F.col("ridership").try_cast("double")
+        )
+        .withColumn(
+            "transfers",
+            F.col("transfers").try_cast("double")
+        )
+        .withColumn(
+            "station_complex_id",
+            F.col("station_complex_id").try_cast("long")
+        )
+        .withColumn(
+            "latitude",
+            F.col("latitude").try_cast("double")
+        )
+        .withColumn(
+            "longitude",
+            F.col("longitude").try_cast("double")
+        )
+    )
 
-borough_summary.show()
+    # Remove duplicate records
+    df = df.dropDuplicates()
 
-spark.stop()
+    # Remove missing essential values
+    df = df.dropna(
+        subset=[
+            "transit_timestamp",
+            "ridership",
+            "transfers"
+        ]
+    )
+
+    # Filter invalid values
+    df = df.filter(
+        (F.col("ridership") >= 0) &
+        (F.col("transfers") >= 0)
+    )
+
+    # Extract date and hour
+    df = df.withColumn(
+        "date",
+        F.to_date("transit_timestamp")
+    )
+
+    df = df.withColumn(
+        "hour",
+        F.hour("transit_timestamp")
+    )
+
+    return df
+
+
+def main():
+    spark = create_spark_session()
+
+    try:
+        df = read_data(spark)
+
+        original_count = df.count()
+
+        cleaned_df = transform_data(df)
+
+        cleaned_count = cleaned_df.count()
+
+        print("\nData cleaning results:")
+        print("Original records:", original_count)
+        print("Cleaned records:", cleaned_count)
+        print("Records removed:",
+              original_count - cleaned_count)
+
+        cleaned_df.printSchema()
+
+        print("\nRidership by borough:")
+
+        cleaned_df.groupBy("borough").agg(
+            F.sum("ridership").alias("total_ridership")
+        ).orderBy(
+            F.col("total_ridership").desc()
+        ).show()
+
+        # Save transformed data
+        cleaned_df.write.mode("overwrite").parquet(
+            OUTPUT_PATH
+        )
+
+        print("Cleaned data saved to:", OUTPUT_PATH)
+
+    finally:
+        spark.stop()
+
+
+if __name__ == "__main__":
+    main()

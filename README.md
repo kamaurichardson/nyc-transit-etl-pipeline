@@ -51,3 +51,34 @@ Current Spark functionality:
 ### Run Spark Transformation
 
 python src/spark_transform.py
+
+## PySpark Transformation Pipeline
+
+The Spark implementation supports:
+
+- Reusable data transformation functions
+- Schema and data type conversion
+- Safe timestamp parsing
+- Duplicate record removal
+- Missing value handling
+- Numeric data validation
+- Date and hour extraction
+- Parquet storage with Snappy compression
+- Spark SQL queries and aggregations
+
+### Run the Spark Workflow
+
+Transform and save the raw transit data:
+
+`python src/spark_transform.py`
+
+Query the processed Parquet dataset:
+
+`python src/spark_query.py`
+
+### Validation Results
+
+- Input records: 1,000
+- Output records: 1,000
+- Output columns: 13
+- Consistent ridership totals before and after storage
