@@ -29,3 +29,25 @@ Day 1: Initial setup
 3. Install project dependencies.
 4. Run the pipeline using:
    python src/pipeline.py
+
+## PySpark Integration
+
+The project includes an Apache Spark implementation
+for scalable data transformation and analysis.
+
+Current Spark functionality:
+- Local Spark session initialization
+- JSON data ingestion
+- DataFrame inspection and schema inference
+- Column selection and type conversion
+- Data filtering and sorting
+- Ridership aggregation by borough
+
+### Environment
+- Python 3.14
+- Java 17
+- PySpark 4.1.4
+
+### Run Spark Transformation
+
+python src/spark_transform.py
