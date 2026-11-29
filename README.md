@@ -82,3 +82,34 @@ Query the processed Parquet dataset:
 - Output records: 1,000
 - Output columns: 13
 - Consistent ridership totals before and after storage
+
+
+## Data Quality and Validation
+
+The project includes a PySpark data validation
+workflow tested against a synthetic dirty dataset.
+
+Features:
+- Explicit schema definition
+- Missing value profiling
+- String normalization
+- Safe numeric and timestamp conversion
+- Conditional validation rules
+- Duplicate detection and removal
+- Rejected record quarantine
+- Data quality reporting
+- Automated assertion-based validation
+- Record count reconciliation
+
+### Run Data Validation
+
+`python src/spark_validation.py`
+
+### Test Results
+
+- Input records: 10
+- Rejected records: 7
+- Duplicates removed: 1
+- Cleaned records: 2
+- Clean record rate: 20%
+- All validation assertions passed

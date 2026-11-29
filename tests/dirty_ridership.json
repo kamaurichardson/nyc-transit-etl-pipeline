@@ -1,0 +1,73 @@
+
+[
+    {
+        "station_complex_id": "101",
+        "borough": "Manhattan",
+        "ridership": "150",
+        "transfers": "10",
+        "transit_timestamp": "2024-06-28 08:00:00"
+    },
+    {
+        "station_complex_id": "102",
+        "borough": " brooklyn ",
+        "ridership": "200",
+        "transfers": "15",
+        "transit_timestamp": "2024-06-28 09:00:00"
+    },
+    {
+        "station_complex_id": "103",
+        "borough": "QUEENS",
+        "ridership": "120",
+        "transfers": null,
+        "transit_timestamp": "2024-06-28 10:00:00"
+    },
+    {
+        "station_complex_id": "104",
+        "borough": "Bronx",
+        "ridership": "-50",
+        "transfers": "5",
+        "transit_timestamp": "2024-06-28 11:00:00"
+    },
+    {
+        "station_complex_id": "105",
+        "borough": null,
+        "ridership": "90",
+        "transfers": "3",
+        "transit_timestamp": "2024-06-28 12:00:00"
+    },
+    {
+        "station_complex_id": "106",
+        "borough": "Manhattan",
+        "ridership": "unknown",
+        "transfers": "8",
+        "transit_timestamp": "2024-06-28 13:00:00"
+    },
+    {
+        "station_complex_id": "107",
+        "borough": "Staten Island",
+        "ridership": "40",
+        "transfers": "2",
+        "transit_timestamp": "invalid-date"
+    },
+    {
+        "station_complex_id": "101",
+        "borough": "Manhattan",
+        "ridership": "150",
+        "transfers": "10",
+        "transit_timestamp": "2024-06-28 08:00:00"
+    },
+    {
+        "station_complex_id": "108",
+        "borough": "   ",
+        "ridership": "75",
+        "transfers": "4",
+        "transit_timestamp": "2024-06-28 14:00:00"
+    },
+    {
+        "station_complex_id": "109",
+        "borough": "Brooklyn",
+        "ridership": "100",
+        "transfers": "150",
+        "transit_timestamp": "2024-06-28 15:00:00"
+    }
+]
