@@ -181,8 +181,7 @@ workflow implemented using Databricks Free Edition.
 
 ### Databricks Notebook
 
-See `notebooks/nyc_transit_databricks.ipynb`
-for the cloud implementation.
+[View the Databricks ETL Notebook](notebooks/nyc_transit_databricks.ipynb)
 
 ### Validation Results
 
