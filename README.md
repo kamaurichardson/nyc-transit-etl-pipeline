@@ -22,11 +22,9 @@ Python, SQL, Apache Spark, and Databricks.
 
 ## Project Status
 
-## Project Status
-
 Day 9 of 14 completed.
 
-Implemented:
+### Implemented
 - REST API data extraction
 - Pandas ETL pipeline
 - SQLite storage and SQL queries
@@ -35,13 +33,17 @@ Implemented:
 - Data quality validation
 - Fact and dimension modeling
 - Spark joins and analytical window functions
+- Databricks cloud integration
+- Unity Catalog
+- Delta Lake tables
+- Local-to-cloud data reconciliation
 
-Upcoming:
-- Databricks integration
-- Delta Lake
+### Upcoming
+- Full Medallion Architecture
 - Advanced SQL
 - Incremental data ingestion
 - Logging and automated testing
+- Final project documentation
 
 ## Getting Started
 1. Clone the repository.
