@@ -24,7 +24,7 @@ Python, SQL, Apache Spark, and Databricks.
 
 ## Project Status
 
-Day 8 of 14 completed.
+Day 9 of 14 completed.
 
 Implemented:
 - REST API data extraction
@@ -158,3 +158,35 @@ datasets through joins and window functions.
 `python src/spark_joins.py`
 
 `python src/spark_analytics.py`
+
+## Databricks Cloud Integration
+
+The project includes a cloud-based data engineering
+workflow implemented using Databricks Free Edition.
+
+### Features
+
+- Serverless Spark compute
+- Unity Catalog schemas and volumes
+- Local-to-cloud data feed transfer
+- Cloud-based PySpark transformations
+- Schema enforcement and data cleaning
+- Managed Delta Lake tables
+- Databricks SQL queries
+- Analytical aggregations and visualizations
+- Local-to-cloud data reconciliation
+- Introductory Medallion Architecture
+
+### Databricks Notebook
+
+See `notebooks/nyc_transit_databricks.ipynb`
+for the cloud implementation.
+
+### Validation Results
+
+- Input records: 1,000
+- Cleaned records: 1,000
+- Output columns: 13
+- Total sample ridership: 50,908
+- Consistent local and cloud ridership totals
+- All reconciliation assertions passed
