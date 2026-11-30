@@ -21,7 +21,27 @@ Python, SQL, Apache Spark, and Databricks.
 - Databricks
 
 ## Project Status
-Day 1: Initial setup
+
+## Project Status
+
+Day 8 of 14 completed.
+
+Implemented:
+- REST API data extraction
+- Pandas ETL pipeline
+- SQLite storage and SQL queries
+- PySpark data transformations
+- Parquet storage
+- Data quality validation
+- Fact and dimension modeling
+- Spark joins and analytical window functions
+
+Upcoming:
+- Databricks integration
+- Delta Lake
+- Advanced SQL
+- Incremental data ingestion
+- Logging and automated testing
 
 ## Getting Started
 1. Clone the repository.
@@ -83,7 +103,6 @@ Query the processed Parquet dataset:
 - Output columns: 13
 - Consistent ridership totals before and after storage
 
-
 ## Data Quality and Validation
 
 The project includes a PySpark data validation
@@ -113,3 +132,29 @@ Features:
 - Cleaned records: 2
 - Clean record rate: 20%
 - All validation assertions passed
+
+## Relational Data Modeling and Analytics
+
+The PySpark workflow separates transit data into
+fact and dimension tables and produces analytical
+datasets through joins and window functions.
+
+### Features
+
+- Fact and dimension table creation
+- Station key uniqueness validation
+- Inner, left, and left anti joins
+- Join cardinality validation
+- Ridership total reconciliation
+- Multi-column aggregations
+- Station rankings by borough
+- Cumulative hourly ridership
+- Hour-over-hour ridership changes
+- Percentage change calculations
+- Analytical Parquet datasets
+
+### Run the Analytical Workflow
+
+`python src/spark_joins.py`
+
+`python src/spark_analytics.py`
